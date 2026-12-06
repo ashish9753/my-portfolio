@@ -125,6 +125,7 @@ const WebsiteReviews = ({ apiBaseUrl, auth, hideContainer = false }) => {
   };
 
   const formattedStatsRating = typeof stats.averageRating === 'number' ? stats.averageRating.toFixed(1) : '0.0';
+  const demoReviewCount = allReviews.filter(review => review.isDemo).length;
 
   if (loading) {
     return (
@@ -160,6 +161,11 @@ const WebsiteReviews = ({ apiBaseUrl, auth, hideContainer = false }) => {
                 </button>
               )}
             </div>
+            {demoReviewCount > 0 && (
+              <p className="mt-3 text-xs text-amber-300" role="note">
+                Demo data: {demoReviewCount} fictional sample reviews are included for presentation.
+              </p>
+            )}
           </div>
 
           {auth?.isAuthenticated ? (
@@ -206,6 +212,11 @@ const WebsiteReviews = ({ apiBaseUrl, auth, hideContainer = false }) => {
                               {isMine && (
                                 <span className="text-[10px] font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full ring-1 ring-blue-500/50 shrink-0">
                                   YOU
+                                </span>
+                              )}
+                              {r.isDemo && (
+                                <span className="text-[10px] font-bold bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded-full ring-1 ring-amber-500/30 shrink-0">
+                                  SAMPLE
                                 </span>
                               )}
                             </div>
@@ -413,6 +424,7 @@ const WebsiteReviews = ({ apiBaseUrl, auth, hideContainer = false }) => {
                             <h4 className="font-bold text-gray-200 text-sm">
                               {r.user?.username || r.user?.name || 'Anonymous'}
                               {isMine && <span className="ml-2 text-[10px] font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full ring-1 ring-blue-500/50">YOU</span>}
+                              {r.isDemo && <span className="ml-2 text-[10px] font-bold bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded-full ring-1 ring-amber-500/30">SAMPLE</span>}
                             </h4>
                             <div className="flex mt-1 gap-0.5">
                               {renderStars(r.rating || 5)}
