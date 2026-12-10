@@ -802,7 +802,7 @@ function HomePage({ auth, setAuth }) {
       title: 'PostgreSQL',
       description: 'PostgreSQL database notes and interview prep',
       cta: 'Open Notes',
-      to: '/PostgreSQL',
+      to: '/sheet/PostgreSQL',
       available: true,
       accent: 'indigo'
     }

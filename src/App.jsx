@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -150,6 +150,7 @@ function App() {
       <Route path="/" element={<Portfolio />} />
       
       {/* Sheet App Routes */}
+      <Route path="/PostgreSQL" element={<Navigate to="/sheet/PostgreSQL" replace />} />
       <Route path="/sheet/*" element={<SheetApp />} />
     </Routes>
   );
