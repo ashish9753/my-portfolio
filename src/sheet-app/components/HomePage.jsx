@@ -800,9 +800,11 @@ function HomePage({ auth, setAuth }) {
     },
     {
       title: 'PostgreSQL',
-      description: 'Most Asked PostgreSQL Interview Questions',
-      cta: 'Coming Soon',
-      available: false
+      description: 'PostgreSQL database notes and interview prep',
+      cta: 'Open Notes',
+      to: '/PostgreSQL',
+      available: true,
+      accent: 'indigo'
     }
   ];
 
@@ -836,6 +838,11 @@ function HomePage({ auth, setAuth }) {
       border: 'border-purple-500',
       title: 'text-purple-400',
       button: 'border-purple-500 text-purple-500 hover:bg-purple-500 hover:text-white'
+    },
+    indigo: {
+      border: 'border-indigo-500',
+      title: 'text-indigo-400',
+      button: 'border-indigo-500 text-indigo-400 hover:bg-indigo-500 hover:text-white'
     }
   };
 
